@@ -7,7 +7,13 @@ const { registerValidator, loginValidator } = require('../validators/authValidat
 const { handleValidation } = require('../validators');
 
 const router = express.Router();
+const { forgotCode, resetCode } = require('../controllers/authController');
 
+// ...
+
+// routes de réinitialisation par code
+router.post('/forgot-code', asyncHandler(forgotCode));
+router.post('/reset-code', asyncHandler(resetCode));
 function signToken(user) {
   return jwt.sign({ sub: user._id, email: user.email }, process.env.JWT_SECRET || 'dev-secret', { expiresIn: '7d' });
 }
